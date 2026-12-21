@@ -193,16 +193,16 @@ function Lib:CreateWindow(o)
 	-- ---------- jendela utama
 	local main = new("Frame", {
 		Name = "Main", Size = size, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-		BackgroundColor3 = C.White, BackgroundTransparency = 0.04, BorderSizePixel = 0, ClipsDescendants = true,
+		BackgroundColor3 = C.White, BackgroundTransparency = 0, BorderSizePixel = 0, ClipsDescendants = true,
 	}, gui)
 	round(main, 10)
-	stroke(main, C.White, 1.5, 0.35)
+	stroke(main, C.Red, 1.5, 0.45)
 	new("UIGradient", {
 		Rotation = 125,
 		Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 132, 138)),
-			ColorSequenceKeypoint.new(0.5, Color3.fromRGB(240, 84, 96)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 184, 188)),
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 246, 246)),
+			ColorSequenceKeypoint.new(0.55, Color3.fromRGB(255, 218, 221)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 190, 195)),
 		}),
 	}, main)
 	local scale = new("UIScale", { Scale = base }, main)
@@ -218,7 +218,7 @@ function Lib:CreateWindow(o)
 	if o.Game then titleText = titleText .. " : " .. o.Game end
 	new("TextLabel", {
 		Position = UDim2.fromOffset(42, 3), Size = UDim2.new(1, -120, 0, 18), BackgroundTransparency = 1, Text = titleText,
-		Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.White, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+		Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.RedDeep, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
 	}, header)
 	new("ImageLabel", {   -- gambar di bawah teks hub
 		Position = UDim2.fromOffset(42, 22), Size = UDim2.fromOffset(86, 13), BackgroundTransparency = 1,
@@ -227,13 +227,13 @@ function Lib:CreateWindow(o)
 
 	local function hdrBtn(name, x)
 		local b = new("TextButton", {
-			Size = UDim2.fromOffset(24, 24), Position = UDim2.new(1, x, 0, 8), BackgroundColor3 = C.White, BackgroundTransparency = 0.7,
+			Size = UDim2.fromOffset(24, 24), Position = UDim2.new(1, x, 0, 8), BackgroundColor3 = C.Red, BackgroundTransparency = 0.15,
 			Text = "", AutoButtonColor = false,
 		}, header)
 		round(b, 6)
 		local ic = makeIcon(b, name, 14, C.White, UDim2.fromOffset(5, 5))
-		b.MouseEnter:Connect(function() tw(b, { BackgroundTransparency = 0.45 }) end)
-		b.MouseLeave:Connect(function() tw(b, { BackgroundTransparency = 0.7 }) end)
+		b.MouseEnter:Connect(function() tw(b, { BackgroundTransparency = 0 }) end)
+		b.MouseLeave:Connect(function() tw(b, { BackgroundTransparency = 0.15 }) end)
 		return b, ic
 	end
 	local minBtn = hdrBtn("minus", -58)
@@ -259,7 +259,7 @@ function Lib:CreateWindow(o)
 	-- ---------- sidebar
 	local sidebar = new("Frame", {
 		Name = "Sidebar", Position = UDim2.fromOffset(6, 42), Size = UDim2.new(0, 116, 1, -48),
-		BackgroundColor3 = C.RedDeep, BackgroundTransparency = 0.45, BorderSizePixel = 0,
+		BackgroundColor3 = Color3.fromRGB(238, 84, 94), BackgroundTransparency = 0.05, BorderSizePixel = 0,
 	}, main)
 	round(sidebar, 8)
 	stroke(sidebar, C.White, 1, 0.75)
@@ -273,10 +273,10 @@ function Lib:CreateWindow(o)
 	-- ---------- area konten
 	local content = new("Frame", {
 		Name = "Content", Position = UDim2.fromOffset(128, 42), Size = UDim2.new(1, -134, 1, -48),
-		BackgroundColor3 = C.White, BackgroundTransparency = 0.5, BorderSizePixel = 0, ClipsDescendants = true,
+		BackgroundColor3 = C.White, BackgroundTransparency = 0.25, BorderSizePixel = 0, ClipsDescendants = true,
 	}, main)
 	round(content, 8)
-	stroke(content, C.White, 1, 0.55)
+	stroke(content, C.Red, 1, 0.7)
 
 	local pages = new("Frame", { Name = "Pages", Position = UDim2.fromOffset(0, 0), Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, content)
 
@@ -449,7 +449,7 @@ function Lib:CreateWindow(o)
 		end
 		current = tab
 		tab.Page.Visible = true
-		tw(tab.Btn, { BackgroundTransparency = 0.25 })
+		tw(tab.Btn, { BackgroundTransparency = 0.7 })
 		tintIcon(tab.IconImg, C.White)
 		tab.Bar.Visible = true
 	end
